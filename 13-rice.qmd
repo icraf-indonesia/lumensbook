@@ -1,5 +1,7 @@
+# Rice Agriculture {#sec-csa .unnumbered}
+
 ---
-title: "Rice Agriculture (CSA Module)"
+title: "Rice Agriculture (CSA)"
 format: 
   html:
     toc: true
@@ -12,6 +14,7 @@ library(scales)
 library(ggplot2)
 library(terra)
 library(readr)
+library(readxl)
 
 no_decimal <- label_number(
   accuracy = 1,
@@ -94,8 +97,8 @@ The module workflow consists of three main stages:
 
 #### Land Cover Map
 ```{r warning= FALSE, echo=FALSE, message=FALSE}
-lc_raster <- rast("images/CSA/lc_2020.tif")
-lookup_lc <- read_csv("images/CSA/tabel_acuan_penutupan_lahan_sulsel.csv")
+lc_raster <- rast("images/CSA/lup23v4edt_v6_100m.tif")
+lookup_lc <- read_excel("images/CSA/Tabel Referensi Tutupan Lahan dengan Klasifikasi Sawah.xlsx")
 
 name_rast <- names(lc_raster)
 levels(lc_raster) <- lookup_lc

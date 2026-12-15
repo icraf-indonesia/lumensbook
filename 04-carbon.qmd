@@ -1,4 +1,4 @@
-# Carbon stock dynamic {#sec-carbon}
+# Carbon stock dynamic {#sec-carbon .unnumbered}
 
 ## Description
 

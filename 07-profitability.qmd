@@ -1,4 +1,4 @@
-# Profitability Analysis {#sec-profit}
+# Profitability Analysis {#sec-profit .unnumbered}
 
 ---
 title: "Profitability Analysis"

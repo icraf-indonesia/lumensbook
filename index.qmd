@@ -9,4 +9,4 @@ source("common.R")
 ## In this book {#intro-outline}
 
 The first part of the book is all about giving you all the tools you need to start your package development journey and we highly recommend that you read it in order.
-We begin in @sec-biodiv with a run through the complete development of a small package.
+We begin in [Biodiversity](05-biodiversity.qmd) with a run through the complete development of a small package.

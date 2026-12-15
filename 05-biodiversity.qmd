@@ -1,4 +1,4 @@
-# Biodiversity {#sec-biodiv}
+# Biodiversity {#sec-biodiv .unnumbered}
 
 ## Overview
 

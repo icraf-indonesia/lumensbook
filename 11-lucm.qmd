@@ -1,4 +1,4 @@
-# Land Use Change Modelling using DINAMICA {#sec-lucm}
+# Land Use Change Modelling using DINAMICA {#sec-lucm .unnumbered}
 
 ---
 title: "Land Use Change Modelling using Dinamica"
