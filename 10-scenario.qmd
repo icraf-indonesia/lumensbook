@@ -1,4 +1,4 @@
-# Scenario Builder {#sec-scenario}
+# Scenario Builder {#sec-scenario .unnumbered}
 
 ---
 title: "Scenario Builder"

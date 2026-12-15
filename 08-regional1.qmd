@@ -1,4 +1,4 @@
-# Regional Economic Descriptive Analysis {#sec-regeco1}
+# Regional Economic Descriptive Analysis {#sec-regeco1 .unnumbered}
 
 
 ## 1. Description

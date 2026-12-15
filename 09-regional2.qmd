@@ -1,4 +1,4 @@
-# Regional Economic Projection {#sec-regeco2}
+# Regional Economic Projection {#sec-regeco2 .unnumbered}
 
 
 ## 1. Description
