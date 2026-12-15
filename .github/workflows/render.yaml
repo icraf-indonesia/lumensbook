@@ -28,8 +28,20 @@ jobs:
       
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-            extra-packages: any::rcmdcheck
-            needs: check
+          extra-packages: |
+            any::rcmdcheck
+            any::knitr
+            any::rmarkdown
+            any::ggplot2
+            any::dplyr
+            any::scales
+            any::terra
+            any::readr
+            any::readxl
+            any::tidyterra
+            any::downlit
+            any::xml2
+          needs: check
       
       - name: Render book
         run: quarto render
