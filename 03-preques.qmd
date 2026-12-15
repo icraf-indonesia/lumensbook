@@ -1,1 +1,1 @@
-# Land use changes and trajectories {#sec-pre}
+# Land use changes and trajectories {#sec-pre .unnumbered}
