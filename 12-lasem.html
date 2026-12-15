@@ -2,20 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.37">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>7&nbsp; Land Suitability Evaluation Module (LaSEM) – LUMENS User Guide</title>
+<title>1&nbsp; Land Suitability Evaluation Module (LaSEM) – LUMENS User Guide</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -68,19 +71,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./ta.html" rel="next">
-<link href="./06-hydrology.html" rel="prev">
+<link href="./ques.html" rel="next">
+<link href="./02-reconcile.html" rel="prev">
 <link href=".//media/favicon.ico" rel="icon">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-37e3b37674d5edf41686f6acca015bee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-85cfb79216c9c3bd4b616941c4f15790.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -112,17 +116,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ques.html">Quantification of Environmental Services (QUES)</a></li><li class="breadcrumb-item"><a href="./12-lasem.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Land Suitability Evaluation Module (LaSEM)</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./pur.html">Planning Unit Reconciliation (PUR)</a></li><li class="breadcrumb-item"><a href="./12-lasem.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Land Suitability Evaluation Module (LaSEM)</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -133,7 +137,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
       <a href="./index.html" class="sidebar-logo-link">
       <img src="./media/Logomark_LUMENS.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
@@ -185,22 +189,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./pur.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Planning Unit Reconciliation (PUR)</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Planning Unit Reconciliation (PUR)</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Planning Unit Reconciliation (PUR)">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./01-build.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Planning Unit Reconciliation (Build)</span></span></a>
+ <span class="menu-text">Planning Unit Reconciliation (Build)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-reconcile.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Planning unit reconciliation</span></span></a>
+ <span class="menu-text">Planning unit reconciliation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-lasem.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Land Suitability Evaluation Module (LaSEM)</span></span></a>
   </div>
 </li>
       </ul>
@@ -208,40 +218,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./ques.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quantification of Environmental Services (QUES)</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Quantification of Environmental Services (QUES)</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Quantification of Environmental Services (QUES)">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-preques.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Land use changes and trajectories</span></span></a>
+ <span class="menu-text">Land use changes and trajectories</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-carbon.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Carbon stock dynamic</span></span></a>
+ <span class="menu-text">Carbon stock dynamic</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-rice.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Rice Agriculture (CSA)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-biodiversity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Biodiversity</span></span></a>
+ <span class="menu-text">Biodiversity</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-hydrology.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Quantification of Ecosystem Services – Hydrological Assessment (QuES-H)</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./12-lasem.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Land Suitability Evaluation Module (LaSEM)</span></span></a>
+ <span class="menu-text">Quantification of Ecosystem Services – Hydrological Assessment (QuES-H)</span></a>
   </div>
 </li>
       </ul>
@@ -249,28 +259,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./ta.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Trade-Off Analysis (TA)</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Trade-Off Analysis (TA)</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Trade-Off Analysis (TA)">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-profitability.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Profitability Analysis</span></span></a>
+ <span class="menu-text">Profitability Analysis</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-regional1.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Regional Economic Descriptive Analysis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Regional Economic Descriptive Analysis</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-regional2.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Regional Economic Projection</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Regional Economic Projection</span></span></a>
   </div>
 </li>
       </ul>
@@ -278,22 +288,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./sciendo.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Scenario Simulation and Development (SCIENDO)</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Scenario Simulation and Development (SCIENDO)</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Scenario Simulation and Development (SCIENDO)">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10-scenario.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Scenario Builder</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Scenario Builder</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./11-lucm.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Land Use Change Modelling using Dinamica</span></span></a>
+ <span class="menu-text">Land Use Change Modelling using Dinamica</span></a>
   </div>
 </li>
       </ul>
@@ -307,13 +317,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./references.html" class="sidebar-item-text sidebar-link">
@@ -328,49 +335,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">7.1</span> Overview</a></li>
-  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage"><span class="header-section-number">7.2</span> Usage</a>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">1.1</span> Overview</a></li>
+  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage"><span class="header-section-number">1.2</span> Usage</a>
   <ul class="collapse">
-  <li><a href="#workflow" id="toc-workflow" class="nav-link" data-scroll-target="#workflow"><span class="header-section-number">7.2.1</span> Workflow</a></li>
+  <li><a href="#workflow" id="toc-workflow" class="nav-link" data-scroll-target="#workflow"><span class="header-section-number">1.2.1</span> Workflow</a></li>
   </ul></li>
-  <li><a href="#step-by-step-instructions" id="toc-step-by-step-instructions" class="nav-link" data-scroll-target="#step-by-step-instructions"><span class="header-section-number">7.3</span> Step-by-step instructions</a>
+  <li><a href="#step-by-step-instructions" id="toc-step-by-step-instructions" class="nav-link" data-scroll-target="#step-by-step-instructions"><span class="header-section-number">1.3</span> Step-by-step instructions</a>
   <ul class="collapse">
-  <li><a href="#step-1-data-preparation" id="toc-step-1-data-preparation" class="nav-link" data-scroll-target="#step-1-data-preparation"><span class="header-section-number">7.3.1</span> <strong>Step 1: Data Preparation</strong></a></li>
-  <li><a href="#step-2-uploading-data" id="toc-step-2-uploading-data" class="nav-link" data-scroll-target="#step-2-uploading-data"><span class="header-section-number">7.3.2</span> Step 2: Uploading Data</a></li>
-  <li><a href="#step-3-analyze-results" id="toc-step-3-analyze-results" class="nav-link" data-scroll-target="#step-3-analyze-results"><span class="header-section-number">7.3.3</span> Step 3: Analyze Results</a></li>
+  <li><a href="#step-1-data-preparation" id="toc-step-1-data-preparation" class="nav-link" data-scroll-target="#step-1-data-preparation"><span class="header-section-number">1.3.1</span> <strong>Step 1: Data Preparation</strong></a></li>
+  <li><a href="#step-2-uploading-data" id="toc-step-2-uploading-data" class="nav-link" data-scroll-target="#step-2-uploading-data"><span class="header-section-number">1.3.2</span> Step 2: Uploading Data</a></li>
+  <li><a href="#step-3-analyze-results" id="toc-step-3-analyze-results" class="nav-link" data-scroll-target="#step-3-analyze-results"><span class="header-section-number">1.3.3</span> Step 3: Analyze Results</a></li>
   </ul></li>
-  <li><a href="#tips" id="toc-tips" class="nav-link" data-scroll-target="#tips"><span class="header-section-number">7.4</span> Tips</a></li>
-  <li><a href="#data-requirements" id="toc-data-requirements" class="nav-link" data-scroll-target="#data-requirements"><span class="header-section-number">7.5</span> Data Requirements</a>
+  <li><a href="#tips" id="toc-tips" class="nav-link" data-scroll-target="#tips"><span class="header-section-number">1.4</span> Tips</a></li>
+  <li><a href="#data-requirements" id="toc-data-requirements" class="nav-link" data-scroll-target="#data-requirements"><span class="header-section-number">1.5</span> Data Requirements</a>
   <ul class="collapse">
-  <li><a href="#input-data-parameters" id="toc-input-data-parameters" class="nav-link" data-scroll-target="#input-data-parameters"><span class="header-section-number">7.5.1</span> Input Data &amp; Parameters</a></li>
-  <li><a href="#example-datasets" id="toc-example-datasets" class="nav-link" data-scroll-target="#example-datasets"><span class="header-section-number">7.5.2</span> Example Datasets</a></li>
-  <li><a href="#data-acquisition" id="toc-data-acquisition" class="nav-link" data-scroll-target="#data-acquisition"><span class="header-section-number">7.5.3</span> Data Acquisition</a></li>
+  <li><a href="#input-data-parameters" id="toc-input-data-parameters" class="nav-link" data-scroll-target="#input-data-parameters"><span class="header-section-number">1.5.1</span> Input Data &amp; Parameters</a></li>
+  <li><a href="#example-datasets" id="toc-example-datasets" class="nav-link" data-scroll-target="#example-datasets"><span class="header-section-number">1.5.2</span> Example Datasets</a></li>
+  <li><a href="#data-acquisition" id="toc-data-acquisition" class="nav-link" data-scroll-target="#data-acquisition"><span class="header-section-number">1.5.3</span> Data Acquisition</a></li>
   </ul></li>
-  <li><a href="#outputs" id="toc-outputs" class="nav-link" data-scroll-target="#outputs"><span class="header-section-number">7.6</span> Outputs</a>
+  <li><a href="#outputs" id="toc-outputs" class="nav-link" data-scroll-target="#outputs"><span class="header-section-number">1.6</span> Outputs</a>
   <ul class="collapse">
-  <li><a href="#output-files" id="toc-output-files" class="nav-link" data-scroll-target="#output-files"><span class="header-section-number">7.6.1</span> Output Files</a></li>
-  <li><a href="#report-interpretation" id="toc-report-interpretation" class="nav-link" data-scroll-target="#report-interpretation"><span class="header-section-number">7.6.2</span> Report Interpretation</a></li>
+  <li><a href="#output-files" id="toc-output-files" class="nav-link" data-scroll-target="#output-files"><span class="header-section-number">1.6.1</span> Output Files</a></li>
+  <li><a href="#report-interpretation" id="toc-report-interpretation" class="nav-link" data-scroll-target="#report-interpretation"><span class="header-section-number">1.6.2</span> Report Interpretation</a></li>
   </ul></li>
-  <li><a href="#theoretical-background" id="toc-theoretical-background" class="nav-link" data-scroll-target="#theoretical-background"><span class="header-section-number">7.7</span> Theoretical Background</a>
+  <li><a href="#theoretical-background" id="toc-theoretical-background" class="nav-link" data-scroll-target="#theoretical-background"><span class="header-section-number">1.7</span> Theoretical Background</a>
   <ul class="collapse">
-  <li><a href="#model-description" id="toc-model-description" class="nav-link" data-scroll-target="#model-description"><span class="header-section-number">7.7.1</span> Model Description</a></li>
-  <li><a href="#key-assumptions" id="toc-key-assumptions" class="nav-link" data-scroll-target="#key-assumptions"><span class="header-section-number">7.7.2</span> Key Assumptions</a></li>
-  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations"><span class="header-section-number">7.7.3</span> Limitations</a></li>
+  <li><a href="#model-description" id="toc-model-description" class="nav-link" data-scroll-target="#model-description"><span class="header-section-number">1.7.1</span> Model Description</a></li>
+  <li><a href="#key-assumptions" id="toc-key-assumptions" class="nav-link" data-scroll-target="#key-assumptions"><span class="header-section-number">1.7.2</span> Key Assumptions</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations"><span class="header-section-number">1.7.3</span> Limitations</a></li>
   </ul></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">7.8</span> References</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">1.8</span> References</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ques.html">Quantification of Environmental Services (QUES)</a></li><li class="breadcrumb-item"><a href="./12-lasem.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Land Suitability Evaluation Module (LaSEM)</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./pur.html">Planning Unit Reconciliation (PUR)</a></li><li class="breadcrumb-item"><a href="./12-lasem.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Land Suitability Evaluation Module (LaSEM)</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span id="sec-lasem" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Land Suitability Evaluation Module (LaSEM)</span></span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span id="sec-lasem" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Land Suitability Evaluation Module (LaSEM)</span></span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
 
 
@@ -387,8 +394,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="overview" class="level2" data-number="7.1">
-<h2 data-number="7.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">7.1</span> Overview</h2>
+<section id="overview" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">1.1</span> Overview</h2>
 <p>The Land Suitability Evaluation Module (LaSEM) is an R-based application that helps to produce land suitability maps for food crops, horticulture or plantations according to their biophysical suitability, providing information for formulating policies related to land use and increasing the productivity of key commodities. ​It is important to note that the map strictly considers biophysical factors and does not account for land allocation maps or maps resulting from specific policies or rules.</p>
 <p>For a given location (pixel), the analysis could provide answers on:</p>
 <ul>
@@ -409,10 +416,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>A research organization could use this software to study the impact of climate change on crop production.</p></li>
 </ul>
 </section>
-<section id="usage" class="level2" data-number="7.2">
-<h2 data-number="7.2" class="anchored" data-anchor-id="usage"><span class="header-section-number">7.2</span> Usage</h2>
-<section id="workflow" class="level3" data-number="7.2.1">
-<h3 data-number="7.2.1" class="anchored" data-anchor-id="workflow"><span class="header-section-number">7.2.1</span> Workflow</h3>
+<section id="usage" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="usage"><span class="header-section-number">1.2</span> Usage</h2>
+<section id="workflow" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="workflow"><span class="header-section-number">1.2.1</span> Workflow</h3>
 <p>The workflow for this module can be divided into four key steps.</p>
 <ol type="1">
 <li><p><strong>Data preparation</strong>. In this step, users prepare the necessary data, noting the correct input specifications.</p></li>
@@ -422,10 +429,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Insert framework</p>
 </section>
 </section>
-<section id="step-by-step-instructions" class="level2" data-number="7.3">
-<h2 data-number="7.3" class="anchored" data-anchor-id="step-by-step-instructions"><span class="header-section-number">7.3</span> Step-by-step instructions</h2>
-<section id="step-1-data-preparation" class="level3" data-number="7.3.1">
-<h3 data-number="7.3.1" class="anchored" data-anchor-id="step-1-data-preparation"><span class="header-section-number">7.3.1</span> <strong>Step 1: Data Preparation</strong></h3>
+<section id="step-by-step-instructions" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="step-by-step-instructions"><span class="header-section-number">1.3</span> Step-by-step instructions</h2>
+<section id="step-1-data-preparation" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="step-1-data-preparation"><span class="header-section-number">1.3.1</span> <strong>Step 1: Data Preparation</strong></h3>
 <ol type="1">
 <li><p><strong>Prepare the raster input look up table</strong> (saved in CSV format) containing the details of the input data as required in section 3.3. The look up table should include five columns: ID, parameter, name_parameter, availability, and raster_path (data directory). Unavailable data can be labelled with NA.</p>
 <p>Please be aware that the raster file paths specified in the configuration CSV (`raster_path`) are currently set to absolute paths specific to the users’ environment. Users will need to adjust these paths to match their local or deployment environments. Below is an example of the CSV structure:</p></li>
@@ -671,8 +678,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Once prepared, run the LaSEM shiny application to start the module.</li>
 </ol>
 </section>
-<section id="step-2-uploading-data" class="level3" data-number="7.3.2">
-<h3 data-number="7.3.2" class="anchored" data-anchor-id="step-2-uploading-data"><span class="header-section-number">7.3.2</span> Step 2: Uploading Data</h3>
+<section id="step-2-uploading-data" class="level3" data-number="1.3.2">
+<h3 data-number="1.3.2" class="anchored" data-anchor-id="step-2-uploading-data"><span class="header-section-number">1.3.2</span> Step 2: Uploading Data</h3>
 <ol type="1">
 <li><p><strong>Users will first upload the raster input table (csv).</strong> Upload the look up table by clicking Browse. Once selected, users can press Select and a progress bar will appear indicating that the upload is complete.</p></li>
 <li><p><strong>Upload the</strong> <strong>crop suitability parameters</strong> for the crop you wish to analyse. A progress bar will appear indicating that the upload is complete.</p></li>
@@ -680,24 +687,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p><strong>Choose your output directory and press Select.</strong> The chosen directory will be shown in the bar below.</p></li>
 </ol>
 </section>
-<section id="step-3-analyze-results" class="level3" data-number="7.3.3">
-<h3 data-number="7.3.3" class="anchored" data-anchor-id="step-3-analyze-results"><span class="header-section-number">7.3.3</span> Step 3: Analyze Results</h3>
+<section id="step-3-analyze-results" class="level3" data-number="1.3.3">
+<h3 data-number="1.3.3" class="anchored" data-anchor-id="step-3-analyze-results"><span class="header-section-number">1.3.3</span> Step 3: Analyze Results</h3>
 <ol type="1">
 <li>Finish data uploads and run analysis by clicking the Analysis tab.</li>
 </ol>
 </section>
 </section>
-<section id="tips" class="level2" data-number="7.4">
-<h2 data-number="7.4" class="anchored" data-anchor-id="tips"><span class="header-section-number">7.4</span> Tips</h2>
+<section id="tips" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="tips"><span class="header-section-number">1.4</span> Tips</h2>
 <ul>
 <li>The module produces more accurate results when more input data is uploaded. An indicator (pH, temperature, total precipitation, etc) may be significant in evaluating crop suitability despite it being unavailable. Hence, the principle stands: garbage in, garbage out.</li>
 <li>When making your raster input look up table, make sure that you change your raster path location accordingly. Note that some directories may use “\” in the directory path which needs to be adjusted to accommodate “/” in the application. Otherwise, the application will not be able to detect the directory path and will not compute.</li>
 </ul>
 </section>
-<section id="data-requirements" class="level2" data-number="7.5">
-<h2 data-number="7.5" class="anchored" data-anchor-id="data-requirements"><span class="header-section-number">7.5</span> Data Requirements</h2>
-<section id="input-data-parameters" class="level3" data-number="7.5.1">
-<h3 data-number="7.5.1" class="anchored" data-anchor-id="input-data-parameters"><span class="header-section-number">7.5.1</span> Input Data &amp; Parameters</h3>
+<section id="data-requirements" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="data-requirements"><span class="header-section-number">1.5</span> Data Requirements</h2>
+<section id="input-data-parameters" class="level3" data-number="1.5.1">
+<h3 data-number="1.5.1" class="anchored" data-anchor-id="input-data-parameters"><span class="header-section-number">1.5.1</span> Input Data &amp; Parameters</h3>
 <table class="caption-top table">
 <tbody>
 <tr class="odd">
@@ -872,22 +879,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="example-datasets" class="level3" data-number="7.5.2">
-<h3 data-number="7.5.2" class="anchored" data-anchor-id="example-datasets"><span class="header-section-number">7.5.2</span> Example Datasets</h3>
+<section id="example-datasets" class="level3" data-number="1.5.2">
+<h3 data-number="1.5.2" class="anchored" data-anchor-id="example-datasets"><span class="header-section-number">1.5.2</span> Example Datasets</h3>
 <p>Practice data sets used in this module can be accessed at <strong>agroforestri.id/lumens-lasem</strong></p>
 </section>
-<section id="data-acquisition" class="level3" data-number="7.5.3">
-<h3 data-number="7.5.3" class="anchored" data-anchor-id="data-acquisition"><span class="header-section-number">7.5.3</span> Data Acquisition</h3>
+<section id="data-acquisition" class="level3" data-number="1.5.3">
+<h3 data-number="1.5.3" class="anchored" data-anchor-id="data-acquisition"><span class="header-section-number">1.5.3</span> Data Acquisition</h3>
 <p>For this module, input data may be obtained from global or national-level data sources. The example dataset for this module, i.e.&nbsp;the crop suitability parameters and intervention lookup table, are obtained from the Ministry of Agriculture’s land suitability technical manual which can be accessed <a href="https://repository.pertanian.go.id/items/fecc0ad1-d13b-46f5-add6-8917dcccc7a3">here</a>.</p>
 </section>
 </section>
-<section id="outputs" class="level2" data-number="7.6">
-<h2 data-number="7.6" class="anchored" data-anchor-id="outputs"><span class="header-section-number">7.6</span> Outputs</h2>
-<section id="output-files" class="level3" data-number="7.6.1">
-<h3 data-number="7.6.1" class="anchored" data-anchor-id="output-files"><span class="header-section-number">7.6.1</span> Output Files</h3>
+<section id="outputs" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="outputs"><span class="header-section-number">1.6</span> Outputs</h2>
+<section id="output-files" class="level3" data-number="1.6.1">
+<h3 data-number="1.6.1" class="anchored" data-anchor-id="output-files"><span class="header-section-number">1.6.1</span> Output Files</h3>
 </section>
-<section id="report-interpretation" class="level3" data-number="7.6.2">
-<h3 data-number="7.6.2" class="anchored" data-anchor-id="report-interpretation"><span class="header-section-number">7.6.2</span> Report Interpretation</h3>
+<section id="report-interpretation" class="level3" data-number="1.6.2">
+<h3 data-number="1.6.2" class="anchored" data-anchor-id="report-interpretation"><span class="header-section-number">1.6.2</span> Report Interpretation</h3>
 <p>The LaSEM module report consists of 6 main sections, namely: Intro; Crop environmental requirements; Agrocllimatic, soil and terrain conditions; Crop suitability map; Land suitability according to each climate or edaphic factor; and Land suitability improvements.</p>
 <p><strong>Section 1: Intro</strong></p>
 <p>Here you will find a brief explanation of the module, followed by details of the crop you wish to analyze.</p>
@@ -911,10 +918,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Based on the crop suitability analysis, this last section shows the extent that each land parameter can be improved in tabular form. The more ‘+’ signs shows the more effort needed to reach a higher level of intervention.</p>
 </section>
 </section>
-<section id="theoretical-background" class="level2" data-number="7.7">
-<h2 data-number="7.7" class="anchored" data-anchor-id="theoretical-background"><span class="header-section-number">7.7</span> Theoretical Background</h2>
-<section id="model-description" class="level3" data-number="7.7.1">
-<h3 data-number="7.7.1" class="anchored" data-anchor-id="model-description"><span class="header-section-number">7.7.1</span> Model Description</h3>
+<section id="theoretical-background" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="theoretical-background"><span class="header-section-number">1.7</span> Theoretical Background</h2>
+<section id="model-description" class="level3" data-number="1.7.1">
+<h3 data-number="1.7.1" class="anchored" data-anchor-id="model-description"><span class="header-section-number">1.7.1</span> Model Description</h3>
 <p>Ensuring food security relies heavily on the availability of sustainable lands for agriculture. As lands pressures to land increases, such as the growing impact of climate change towards the conditions of the land and cultivation practices, trade policies, and population growth, the need for finding suitable land for sustainable agriculture production becomes very important (Jaisli, 2018).</p>
 <p>The LaSEM module looks into biophysical factors to evaluate and provide spatially explicit recommendations based on the suitability of certain crop growth at a chosen study area. Using global and regional data, the model evaluates specific crop growth parameters with the biophysical conditions of the study area. The model concludes by producing a suitability map, potential suitability map and limitation map based on the analysis results.</p>
 <p>Insights from these maps and diagram could provide valuable information for policymakers, for instance:</p>
@@ -923,12 +930,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p><strong>Input for local crop masterplan, regional planning and agricultural investments.</strong> This module can identify areas that have the highest suitability based on its biophysical characteristics. Combining the results with regional spatial plans may be developed into strategic planning with evidence-based analysis and investment plans which maximizes on the potentials of a given area.</p></li>
 </ul>
 </section>
-<section id="key-assumptions" class="level3" data-number="7.7.2">
-<h3 data-number="7.7.2" class="anchored" data-anchor-id="key-assumptions"><span class="header-section-number">7.7.2</span> Key Assumptions</h3>
+<section id="key-assumptions" class="level3" data-number="1.7.2">
+<h3 data-number="1.7.2" class="anchored" data-anchor-id="key-assumptions"><span class="header-section-number">1.7.2</span> Key Assumptions</h3>
 <p>In this analysis, it is assumed that according to Liebig’s law of the minimum, the factor that is at the most limiting level will determine the final suitability level.</p>
 </section>
-<section id="limitations" class="level3" data-number="7.7.3">
-<h3 data-number="7.7.3" class="anchored" data-anchor-id="limitations"><span class="header-section-number">7.7.3</span> Limitations</h3>
+<section id="limitations" class="level3" data-number="1.7.3">
+<h3 data-number="1.7.3" class="anchored" data-anchor-id="limitations"><span class="header-section-number">1.7.3</span> Limitations</h3>
 <ul>
 <li><p>Lack of easily accessible, up-to-date and accurate data input for a geographic scale of 1:50,000. The land suitability map in this poster was produced using climate and soil condition maps from the global level, i.e., SoilGrids 2.0 and Worldclim 2.0​</p></li>
 <li><p>Social and economic indicators have not been accommodated in the criteria for assessing land suitability.​</p></li>
@@ -938,8 +945,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 </section>
 </section>
-<section id="references" class="level2" data-number="7.8">
-<h2 data-number="7.8" class="anchored" data-anchor-id="references"><span class="header-section-number">7.8</span> References</h2>
+<section id="references" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="references"><span class="header-section-number">1.8</span> References</h2>
 <p>Jaisli, I., Laube, P., Trachsel, S., Ochsner, P., &amp; Schuhmacher, S. (2018). Suitability evaluation system for the production and sourcing of agricultural commodities. Computers and Electronics in Agriculture. doi:10.1016/j.compag.2018.02.002</p>
 
 
@@ -1040,16 +1047,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-        for (let i=0; i<detailsSrc.length; i++) {
-          const details = detailsSrc[i].parentElement;
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -1077,7 +1084,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1086,8 +1094,69 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1101,6 +1170,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1263,44 +1333,54 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1399,15 +1479,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./06-hydrology.html" class="pagination-link" aria-label="Quantification of Ecosystem Services – Hydrological Assessment (QuES-H)">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Quantification of Ecosystem Services – Hydrological Assessment (QuES-H)</span></span>
+      <a href="./02-reconcile.html" class="pagination-link" aria-label="Planning unit reconciliation">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Planning unit reconciliation</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./ta.html" class="pagination-link" aria-label="Trade-Off Analysis (TA)">
-        <span class="nav-page-text">Trade-Off Analysis (TA)</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./ques.html" class="pagination-link" aria-label="Quantification of Environmental Services (QUES)">
+        <span class="nav-page-text">Quantification of Environmental Services (QUES)</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
