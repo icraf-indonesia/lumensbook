@@ -10,6 +10,8 @@ format:
 
 ```{r setup, warning= FALSE, echo=FALSE, message=FALSE}
 library(dplyr)
+library(tidyr)
+library(tidyterra)
 library(scales)
 library(ggplot2)
 library(terra)
